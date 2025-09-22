@@ -1,80 +1,154 @@
 <div align="center">
-<h1 align="center">  Previsão do tempo 🌞 </h1>
 
-## Sobre o projeto 🔍
+# 🌞 Previsão do Tempo
 
-<p align="center">
-Este projeto é um sistema de previsão do tempo responsivo, desenvolvido com o objetivo de fornecer informações atualizadas sobre as condições climáticas de qualquer localidade.
-Com uma interface simples e intuitiva, o usuário pode consultar a temperatura atual, saber se o tempo está ensolarado, nublado ou chuvoso, além de acompanhar dados sobre a umidade do ar. <br> <br>
-A aplicação foi construída utilizando HTML, CSS e JavaScript no front-end, garantindo uma boa experiência em diferentes dispositivos. 
-No back-end, a aplicação utiliza Node.js para tratar as requisições e fazer a integração com APIs de clima em tempo real. <br> <br>
-📡 O projeto pode ser acessado por este link: <br>
-👉 https://previsao-do-tempo-iamd.onrender.com/
-</p>
+</div>
 
-## Funcionalidades ✨
+## 🔍 Sobre o Projeto
 
-📍 **Busca por cidade:** Permite ao usuário digitar o nome de uma cidade e obter a previsão do tempo em tempo real.  
+Este é um sistema de previsão do tempo responsivo, desenvolvido para fornecer informações atualizadas sobre as condições climáticas de qualquer localidade.
 
-🌡️ **Temperatura atual:** Exibe os graus Celsius da cidade pesquisada de forma clara e destacada. 
+Com uma interface simples e intuitiva, o usuário pode:
 
-🌤️ **Condições do clima:** Informa se o tempo está ensolarado, nublado, chuvoso, entre outras possibilidades.
+- Consultar a temperatura atual
+- Verificar se o tempo está ensolarado, nublado ou chuvoso
+- Acompanhar a umidade do ar
 
-💧 **Umidade do ar:** Mostra o percentual de umidade da cidade consultada.  
+A aplicação foi construída com:
 
-📱 **Design responsivo:** Interface adaptável para diferentes tamanhos de tela, incluindo celulares, tablets e desktops.  
+- **Front-end:** HTML, CSS e JavaScript
+- **Back-end:** Node.js com integração à API OpenWeatherMap
 
-🌐 **Integração com API OpenWeatherMap:** Os dados meteorológicos são obtidos dinamicamente por meio da API OpenWeatherMap.  
+📡 Acesse o projeto online:  
+👉 [https://previsao-do-tempo-iamd.onrender.com](https://previsao-do-tempo-iamd.onrender.com)
 
-🔗 **Deploy online:** O seu deploy foi feito na render e pode ser acessado por qualquer um.
+---
 
-## Tecnologias Utilizadas 💻
+## ✨ Funcionalidades
 
-**HTML**: Linguagem de marcação utilizada para estruturar a interface da aplicação.  
+- 📍 **Busca por cidade:** Digite o nome de uma cidade e obtenha a previsão em tempo real  
+- 🌡️ **Temperatura atual:** Exibição clara em graus Celsius  
+- 🌤️ **Condições climáticas:** Ensolarado, nublado, chuvoso, entre outros  
+- 💧 **Umidade do ar:** Percentual atualizado da umidade  
+- 📱 **Design responsivo:** Compatível com celulares, tablets e desktops  
+- 🌐 **Integração com OpenWeatherMap:** Dados dinâmicos e confiáveis  
+- 🔗 **Deploy online:** Hospedado na plataforma Render
 
-**CSS**: Responsável pela estilização da interface e adaptação para diferentes tamanhos de tela.
+---
 
-**JavaScript**: Utilizado para adicionar interatividade no front-end.  
+## 💻 Tecnologias Utilizadas
 
-**Node.js**: Ambiente de execução JavaScript no servidor.  
+| Tecnologia        | Descrição                                                                 |
+|-------------------|---------------------------------------------------------------------------|
+| **HTML**          | Estrutura da interface                                                    |
+| **CSS**           | Estilização e responsividade                                              |
+| **JavaScript**    | Interatividade no front-end                                               |
+| **Node.js**       | Execução do servidor                                                      |
+| **Express.js**    | Framework para rotas e gerenciamento do servidor                          |
+| **dotenv**        | Gerenciamento seguro de variáveis de ambiente                             |
+| **OpenWeatherMap**| API externa para dados meteorológicos                                     |
+| **Render**        | Plataforma de deploy para deixar o projeto online                         |
 
-**Express.js**: Framework Node.js utilizado para criar rotas e gerenciar o servidor.  
+---
 
-**dotenv**: Biblioteca usada para gerenciar variáveis de ambiente de forma segura.  
+## 🚀 Como Inicializar o Projeto
 
-**API OpenWeatherMap**: Serviço utilizado para obter dados de clima em tempo real de forma externa.  
+### 1. Instale o Node.js
 
-**Render**: Plataforma utilizada para fazer o deploy e deixar a aplicação online.
+- Acesse [https://nodejs.org](https://nodejs.org)
+- Baixe a versão **LTS**
+- Marque a opção **“Add to PATH”** durante a instalação
+- Reinicie o computador após concluir
 
-## Como clonar o repositório 📋
+---
 
-Para clonar o repositório, execute o seguinte comando:
+### 2. Crie a pasta do projeto
 
 ```bash
-git clone https://github.com/DanielBMoura/Previsao-do-Tempo.git
+mkdir Previsao-do-Tempo
+cd Previsao-do-Tempo
 ```
 
-## Inicializando o servidor 🚀
+---
 
-No CMD, entre na pasta do seu projeto e instale as dependências do projeto:
+### 3. Inicialize o projeto com npm
+
 ```bash
-npm install
+npm init -y
 ```
 
-Crie um arquivo .env na raiz do projeto e adicione sua chave da API do OpenWeatherMap:
+---
+
+### 4. Instale os pacotes necessários
+
 ```bash
+npm install axios dotenv express
+```
+
+---
+
+### 5. Crie o arquivo `.env`
+
+Na raiz do projeto, crie o arquivo `.env` com sua chave da API:
+
+```env
 API_KEY=SUA_CHAVE_AQUI
 ```
 
-Agora, inice o servidor:
+---
+
+### 6. Crie o arquivo `App.js`
+
+```javascript
+require('dotenv').config();
+const express = require('express');
+const axios = require('axios');
+
+const app = express();
+const PORT = 3000;
+
+app.get('/', async (req, res) => {
+  const cidade = 'São Paulo';
+  const API_KEY = process.env.API_KEY;
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${cidade}&appid=${API_KEY}&units=metric&lang=pt_br`;
+
+  try {
+    const response = await axios.get(url);
+    const dados = response.data;
+    res.send(`
+      <h1>🌤️ Previsão do tempo para ${dados.name}</h1>
+      <p>Temperatura: ${dados.main.temp}°C</p>
+      <p>Sensação térmica: ${dados.main.feels_like}°C</p>
+      <p>Condição: ${dados.weather[0].description}</p>
+    `);
+  } catch (error) {
+    res.send('Erro ao buscar previsão: ' + error.message);
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
+```
+
+---
+
+### 7. Execute o servidor
+
 ```bash
 node App.js
 ```
 
-## Considerações finais 📝
+---
 
-🔗 **Para conhecer mais do meu trabalho:** [clique aqui](https://www.linkedin.com/in/daniel-borazo-de-moura-b4a995356/)
+### 8. Acesse no navegador
 
-📜 **Licença:** MIT
+```
+http://localhost:3000
+```
 
- </div>
+Você verá a previsão do tempo para São Paulo!
+
+---
+
+
